@@ -1,0 +1,291 @@
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --cell: #0b0b0b;
+  --accent: #fff;
+  --glow: 0 0 10px #fff;
+  --rare: #00ffff;
+}
+
+body.light {
+  --bg: #fff;
+  --fg: #000;
+  --cell: #f2f2f2;
+  --accent: #000;
+  --glow: 0 0 10px #000;
+  --rare: #00aaff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  margin: 0;
+  overflow: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* HEADER */
+#header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1vh;
+  gap: 2vw;
+}
+
+#title {
+  font-size: 2rem;
+  text-shadow: var(--glow);
+}
+
+/* THEME BUTTON */
+.mode-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cell);
+  color: var(--fg);
+  box-shadow: var(--glow);
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.mode-btn:active {
+  transform: scale(0.9);
+}
+
+/* HUD */
+#hud {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4vw;
+  font-size: 1.1rem;
+  margin: 1.5vh 0;
+}
+
+#btnNew {
+  padding: 0.4em 1em;
+  background: none;
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  border-radius: 10px;
+  box-shadow: var(--glow);
+  transition: all 0.2s ease;
+}
+
+#btnNew:active {
+  transform: scale(0.95);
+}
+
+/* GRID */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-gap: 1px;
+  width: 90vw;
+  height: 90vw;
+  max-width: 600px;
+  max-height: 600px;
+  margin: 0 auto;
+  background: var(--fg);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cell {
+  background: var(--cell);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* TILES */
+.tile {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: var(--glow);
+  border-radius: 4px;
+  animation: popIn 0.2s ease;
+}
+
+.tile.rare {
+  background: var(--rare);
+  box-shadow: 0 0 20px var(--rare), 0 0 40px var(--rare);
+  animation: rarePulse 1s infinite alternate;
+}
+
+@keyframes rarePulse {
+  from { box-shadow: 0 0 12px var(--rare); }
+  to { box-shadow: 0 0 24px var(--rare), 0 0 40px var(--rare); }
+}
+
+/* ANIMATIONS */
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.clear { animation: fadeOut 0.5s ease forwards; }
+@keyframes fadeOut { to { opacity: 0; transform: scale(0.8); } }
+
+/* NEXT PIECES */
+#nextPieces {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2vw;
+  margin-top: 2vh;
+}
+
+.piece {
+  display: grid;
+  gap: 1px;
+}
+
+.piece-cell {
+  background: var(--accent);
+  box-shadow: var(--glow);
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.piece-cell.rare {
+  background-color: #00e6e6 !important;
+  box-shadow: 0 0 15px 4px rgba(0, 230, 230, 0.7);
+}
+
+/* DRAGGING */
+.dragging {
+  transform: scale(1.15);
+  opacity: 0.9;
+  filter: drop-shadow(0 0 15px var(--accent));
+  transition: transform 0.12s ease-out;
+}
+
+/* CONTROL BAR */
+.control-bar {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  z-index: 1000;
+}
+
+.vol-btn {
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: var(--glow);
+}
+
+.vol-btn:hover {
+  transform: scale(1.05);
+  background: var(--rare);
+  color: #000;
+}
+
+/* GAME OVER OVERLAY */
+#gameOverOverlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  z-index: 9999;
+}
+
+.gameover-box {
+  background: #111;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 0 20px #00ffff;
+  text-align: center;
+}
+
+.gameover-box h2 {
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff;
+}
+
+.gameover-box button {
+  background: #00ffff;
+  color: #000;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* --- Rare Piece Teal Pulse --- */
+@keyframes pulseRare {
+  0% { box-shadow: 0 0 6px #00ffff, 0 0 12px #00ffff; opacity: 1; }
+  50% { box-shadow: 0 0 14px #00e0e0, 0 0 28px #00ffff; opacity: 0.85; }
+  100% { box-shadow: 0 0 6px #00ffff, 0 0 12px #00ffff; opacity: 1; }
+}
+
+.tile.rare, .piece-cell.rare {
+  background: #00ffff !important;
+  animation: pulseRare 1.8s infinite ease-in-out;
+  border-radius: 6px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.piece-cell.rare {
+  filter: brightness(1.1);
+  box-shadow: 0 0 8px #00ffff;
+}
+
+
+/* DYNAMIC GAME OVER MODAL */
+#gameOverModal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #111;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 0 20px #00ffff;
+  text-align: center;
+  color: white;
+  z-index: 99999;
+  display: none;
+}
+
+#gameOverModal h2 {
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff;
+  margin: 0 0 1rem 0;
+}
+
+#gameOverModal button {
+  background: #00ffff;
+  color: #000;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#gameOverModal button:active {
+  transform: scale(0.95);
+}
+
+

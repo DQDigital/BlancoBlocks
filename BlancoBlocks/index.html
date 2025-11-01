@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blanco Blocks</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+  <div id="header">
+    <h1 id="title">Blanco Blocks</h1>
+    <button id="themeToggle" class="mode-btn">Light</button>
+  </div>
+
+  <div id="hud">
+    <div>Score: <span id="score">0</span></div>
+    <div>High: <span id="highscore">0</span></div>
+    <button id="btnNew">New Game</button>
+  </div>
+
+  <div id="grid"></div>
+  <div id="nextPieces"></div>
+
+  <script src="logic.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log("Service Worker Registered"));
+    }
+  </script>
+</body>
+</html>
+
